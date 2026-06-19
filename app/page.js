@@ -136,15 +136,22 @@ export default function HomePage() {
         <div className="hp-container">
           {/* Hero Section */}
           <section className="hp-hero">
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 12, background: "white", padding: "6px 16px", borderRadius: 100, border: "1px solid #e5e7eb", marginBottom: 32, fontSize: 13, color: "#4b5563", fontWeight: 500, boxShadow: "0 2px 8px rgba(0,0,0,0.02)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                 <span style={{ color: "#9ca3af" }}>Creator:</span>
-                 <span style={{ color: "#111827", fontWeight: 600 }}>Tanishq Aggarwal</span>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, marginBottom: 48 }}>
+              <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 12, background: "white", padding: "6px 16px", borderRadius: 100, border: "1px solid #e5e7eb", fontSize: 13, color: "#4b5563", fontWeight: 500, boxShadow: "0 2px 8px rgba(0,0,0,0.02)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                   <span style={{ color: "#9ca3af" }}>Creator:</span>
+                   <span style={{ color: "#111827", fontWeight: 600 }}>Tanishq Aggarwal</span>
+                </div>
+                <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#d1d5db" }} />
+                <a href="mailto:tanishkaggarwal245@gmail.com" style={{ display: "flex", alignItems: "center", gap: 6, color: "#ef4444", textDecoration: "none", transition: "opacity 0.2s" }} onMouseOver={(e) => e.target.style.opacity = "0.8"} onMouseOut={(e) => e.target.style.opacity = "1"}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  tanishkaggarwal245@gmail.com
+                </a>
               </div>
-              <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#d1d5db" }} />
-              <a href="mailto:tanishkaggarwal245@gmail.com" style={{ display: "flex", alignItems: "center", gap: 6, color: "#ef4444", textDecoration: "none", transition: "opacity 0.2s" }} onMouseOver={(e) => e.target.style.opacity = "0.8"} onMouseOut={(e) => e.target.style.opacity = "1"}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                tanishkaggarwal245@gmail.com
+              
+              <a href="https://github.com/tanishk0/pdf-toolkit" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#111827", color: "white", padding: "6px 16px", borderRadius: 100, fontSize: 13, fontWeight: 600, textDecoration: "none", transition: "background 0.2s" }} onMouseOver={(e) => e.target.style.background = "#374151"} onMouseOut={(e) => e.target.style.background = "#111827"}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View on GitHub
               </a>
             </div>
             

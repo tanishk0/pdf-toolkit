@@ -79,20 +79,8 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Right: Call to Action */}
-        <div className="navbar-right-cta" style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
-          <a 
-            href="https://digitalheroesco.com/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            style={{ background: "#ef4444", color: "white", padding: "6px 14px", borderRadius: "6px", textDecoration: "none", fontSize: 14, fontWeight: 400, border: "1px solid #dc2626", transition: "background 0.2s", display: "flex", alignItems: "center", gap: 6 }}
-            onMouseOver={(e) => e.target.style.background = "#dc2626"}
-            onMouseOut={(e) => e.target.style.background = "#ef4444"}
-          >
-            Built for Digital Heroes
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-        </div>
+        {/* Right side placeholder for layout balance */}
+        <div className="navbar-right-cta" style={{ flex: 1, display: "flex", justifyContent: "flex-end" }} />
       </div>
     </nav>
   );

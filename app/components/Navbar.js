@@ -13,6 +13,9 @@ export default function Navbar() {
     { href: "/img-to-pdf", label: "IMG to PDF" },
     { href: "/split",      label: "Split PDF" },
     { href: "/pdf-to-image", label: "PDF to Image" },
+    { href: "/organize",    label: "Organize PDF" },
+    { href: "/rotate",      label: "Rotate PDF" },
+    { href: "/compress",    label: "Compress PDF" },
   ];
 
   const isToolActive = tools.some(t => activePath === t.href);

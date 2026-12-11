@@ -70,6 +70,54 @@ const features = [
     btnText: "Select File",
     btnColor: "#ea580c",
   },
+  {
+    href: "/organize",
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" fill="#fecaca"/>
+        <path d="M7 9h10M7 13h10M7 17h6" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M18 11v6h-5" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M13 11h5M13 14h5" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+      </svg>
+    ),
+    iconBg: "#fef2f2",
+    title: "Organize PDF",
+    desc: "Reorder, rotate, or delete pages with drag & drop.",
+    btnText: "Select File",
+    btnColor: "#ef4444",
+  },
+  {
+    href: "/rotate",
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" fill="#fed7aa"/>
+        <path d="M20 4v6h-6" stroke="#ea580c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M17.5 17.5a7.5 7.5 0 0 0-1.5-11.5L20 4" stroke="#ea580c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ),
+    iconBg: "#ffedd5",
+    title: "Rotate PDF",
+    desc: "Rotate individual pages or all pages at once.",
+    btnText: "Select File",
+    btnColor: "#ea580c",
+  },
+  {
+    href: "/compress",
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" fill="#d1fae5"/>
+        <path d="M14 16V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+        <path d="M10 16V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+        <path d="M6 16V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+        <path d="M8 21v-5M16 21v-5" stroke="#059669" strokeWidth="2" strokeLinecap="round"/>
+      </svg>
+    ),
+    iconBg: "#ecfdf5",
+    title: "Compress PDF",
+    desc: "Reduce PDF file size while maintaining quality.",
+    btnText: "Select File",
+    btnColor: "#059669",
+  },
 ];
 
 const trustBadges = [

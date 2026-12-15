@@ -1,17 +1,14 @@
 import { PDFDocument } from "pdf-lib";
 import { NextResponse } from "next/server";
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function POST(request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
-    const rotations = formData.get("rotations"); // JSON string: { "0": 90, "1": 180, ... } or array of 90-degree increments
+    const rotations = formData.get("rotations");
 
     if (!file || !(file instanceof File)) {
       return NextResponse.json({ error: "No PDF file provided." }, { status: 400 });
@@ -40,8 +37,6 @@ export async function POST(request) {
 
     for (let i = 0; i < pageIndices.length; i++) {
       const [page] = await newDoc.copyPages(srcDoc, [pageIndices[i]]);
-      
-      // Apply rotation if specified for this page (in degrees, multiples of 90)
       const rotation = rotationMap[i] || rotationMap[i.toString()] || 0;
       if (rotation !== 0) {
         page.setRotation({ type: "degrees", angle: rotation });

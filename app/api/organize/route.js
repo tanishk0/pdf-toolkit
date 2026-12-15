@@ -1,17 +1,14 @@
 import { PDFDocument } from "pdf-lib";
 import { NextResponse } from "next/server";
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function POST(request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
-    const operations = formData.get("operations"); // JSON string of operations
+    const operations = formData.get("operations");
 
     if (!file || !(file instanceof File)) {
       return NextResponse.json({ error: "No PDF file provided." }, { status: 400 });
@@ -38,13 +35,11 @@ export async function POST(request) {
     const newDoc = await PDFDocument.create();
     const pageIndices = srcDoc.getPageIndices();
 
-    // Process operations in order
     for (const op of ops) {
       if (op.type === "add" && op.pageIndex !== undefined) {
         const idx = op.pageIndex;
         if (idx >= 0 && idx < pageIndices.length) {
           const [page] = await newDoc.copyPages(srcDoc, [pageIndices[idx]]);
-          // Apply rotation if specified
           if (op.rotation !== undefined) {
             page.setRotation(op.rotation);
           }
@@ -60,7 +55,6 @@ export async function POST(request) {
       }
     }
 
-    // If no operations, copy all pages
     if (ops.length === 0) {
       const copiedPages = await newDoc.copyPages(srcDoc, pageIndices);
       copiedPages.forEach((page) => newDoc.addPage(page));

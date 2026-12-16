@@ -13,10 +13,11 @@ const features = [
         <path d="M12 14h6M15 11v6" stroke="white" strokeWidth="2" strokeLinecap="round"/>
       </svg>
     ),
-    accent: "#2563eb",
-    tint: "#eff6ff",
+    accent: "#ef4444",
+    tint: "#fef2f2",
     title: "Merge PDF",
     desc: "Combine multiple PDF files into a single document.",
+    details: ["Drag to reorder files", "Unlimited files", "Instant download"],
   },
   {
     href: "/split",
@@ -31,6 +32,7 @@ const features = [
     tint: "#f5f3ff",
     title: "Split PDF",
     desc: "Extract pages or split into separate files.",
+    details: ["Page range selection", "Odd/Even pages", "One-click ZIP download"],
   },
   {
     href: "/compress",
@@ -45,6 +47,7 @@ const features = [
     tint: "#ecfdf5",
     title: "Compress PDF",
     desc: "Shrink file size while keeping quality sharp.",
+    details: ["3 quality levels", "Up to 90% reduction", "Preview before saving"],
   },
   {
     href: "/organize",
@@ -60,6 +63,7 @@ const features = [
     tint: "#fff1f2",
     title: "Organize PDF",
     desc: "Reorder, rotate and delete pages visually.",
+    details: ["Drag to reorder pages", "Rotate individual pages", "Delete unwanted pages"],
   },
   {
     href: "/rotate",
@@ -73,6 +77,7 @@ const features = [
     tint: "#fff7ed",
     title: "Rotate PDF",
     desc: "Fix upside-down pages in one click.",
+    details: ["Rotate single pages", "Rotate all at once", "90°/180°/270° options"],
   },
   {
     href: "/img-to-pdf",
@@ -88,6 +93,7 @@ const features = [
     tint: "#ecfdf3",
     title: "IMG to PDF",
     desc: "Turn JPG, PNG or WebP images into a PDF.",
+    details: ["Multiple images → 1 PDF", "A4/Letter/Fit sizing", "Portrait & Landscape"],
   },
   {
     href: "/pdf-to-image",
@@ -104,6 +110,7 @@ const features = [
     tint: "#fffbeb",
     title: "PDF to Image",
     desc: "Export pages as crisp PNG, JPG or WebP.",
+    details: ["PNG/JPG/WebP output", "High-res 2x rendering", "Batch download as ZIP"],
   },
 ];
 
@@ -151,6 +158,40 @@ const guarantees = [
   {
     title: "No watermarks",
     desc: "Your output is clean and production-ready, exactly as it should be.",
+  },
+];
+
+const privacyFeatures = [
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    ),
+    title: "100% Client-Side",
+    desc: "All processing happens in your browser using WebAssembly. No server ever sees your files.",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+    ),
+    title: "Zero Uploads",
+    desc: "Your documents never leave your computer. Close the tab and there's nothing to clean up.",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+    ),
+    title: "No Tracking",
+    desc: "No analytics, no cookies, no fingerprinting. Your workflow is yours alone.",
   },
 ];
 
@@ -210,6 +251,28 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── PRIVACY BANNER (Moved up for emphasis) ── */}
+        <section className="lp-section lp-privacy-section">
+          <div className="lp-container">
+            <div className="lp-privacy-header">
+              <span className="lp-eyebrow">Privacy First</span>
+              <h2 className="lp-section-title">Your documents stay yours. Period.</h2>
+              <p className="lp-section-sub">Most PDF sites upload your files to their servers. Not here — everything runs directly in your browser using WebAssembly, so sensitive documents never leave your computer.</p>
+            </div>
+            <div className="lp-privacy-grid">
+              {privacyFeatures.map((p, i) => (
+                <div key={p.title} className="lp-privacy-card" style={{ "--card-accent": ["#ef4444", "#7c3aed", "#059669"][i] }}>
+                  <div className="lp-privacy-card-icon" style={{ "--card-accent": ["#ef4444", "#7c3aed", "#059669"][i] }}>
+                    {p.icon}
+                  </div>
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── TOOL CARDS ── */}
         <section id="lp-tools" className="lp-section">
           <div className="lp-container">
@@ -239,6 +302,16 @@ export default function HomePage() {
                   </div>
                   <h3 className="lp-card-title">{f.title}</h3>
                   <p className="lp-card-desc">{f.desc}</p>
+                  <ul className="lp-card-details">
+                    {f.details.map((d, idx) => (
+                      <li key={idx}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
                   <span className="lp-card-cta">Open tool →</span>
                 </Link>
               ))}
@@ -269,33 +342,6 @@ export default function HomePage() {
                   {i < steps.length - 1 && <div className="lp-step-connector" aria-hidden="true">····</div>}
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── PRIVACY BANNER ── */}
-        <section className="lp-section">
-          <div className="lp-container">
-            <div className="lp-privacy">
-              <div className="lp-privacy-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-              </div>
-              <div className="lp-privacy-copy">
-                <h2>Your documents stay yours</h2>
-                <p>
-                  Most PDF sites upload your files to their servers. Not here — everything runs
-                  directly in your browser, so sensitive documents never leave your computer.
-                  Close the tab and there&apos;s nothing to clean up.
-                </p>
-              </div>
-              <div className="lp-privacy-points">
-                <span className="lp-chip">✓ No uploads</span>
-                <span className="lp-chip">✓ No tracking</span>
-                <span className="lp-chip">✓ No storage</span>
-              </div>
             </div>
           </div>
         </section>
@@ -517,6 +563,62 @@ export default function HomePage() {
         .lp-stat span { font-size: 12px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.4px; }
         .lp-stat-divider { width: 1px; height: 32px; background: #eceef1; }
 
+        /* ── PRIVACY SECTION ── */
+        .lp-privacy-section {
+          padding: 84px 0;
+          background: white;
+          border-top: 1px solid #f0f1f3;
+          border-bottom: 1px solid #f0f1f3;
+        }
+        .lp-privacy-header {
+          text-align: center;
+          margin-bottom: 52px;
+        }
+        .lp-privacy-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+        .lp-privacy-card {
+          background: white;
+          border: 1px solid #eceef1;
+          border-radius: 16px;
+          padding: 32px 24px;
+          text-align: center;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .lp-privacy-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+          border-color: color-mix(in srgb, var(--card-accent) 35%, #e5e7eb);
+        }
+        .lp-privacy-card-icon {
+          width: 56px; height: 56px;
+          border-radius: 14px;
+          margin: 0 auto 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: color-mix(in srgb, var(--card-accent) 12%, transparent);
+          color: var(--card-accent);
+          transition: transform 0.2s ease;
+        }
+        .lp-privacy-card:hover .lp-privacy-card-icon {
+          transform: scale(1.1);
+        }
+        .lp-privacy-card h3 {
+          font-size: 16.5px;
+          font-weight: 750;
+          color: #111827;
+          margin-bottom: 8px;
+        }
+        .lp-privacy-card p {
+          font-size: 14px;
+          color: #6b7280;
+          line-height: 1.6;
+        }
+
         /* ── SECTIONS ── */
         .lp-section { padding: 84px 0; }
         .lp-section-tight { padding: 0 0 84px; }
@@ -614,8 +716,28 @@ export default function HomePage() {
           flex: 1;
           position: relative;
         }
+        .lp-card-details {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .lp-card-details li {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          color: #4b5563;
+          line-height: 1.5;
+        }
+        .lp-card-details svg {
+          flex-shrink: 0;
+          color: var(--card-accent);
+        }
         .lp-card-cta {
-          margin-top: 18px;
+          margin-top: auto;
           font-size: 13.5px;
           font-weight: 700;
           color: var(--card-accent);
@@ -676,60 +798,6 @@ export default function HomePage() {
           font-weight: 800;
           letter-spacing: 2px;
           z-index: 2;
-        }
-
-        /* ── PRIVACY BANNER ── */
-        .lp-privacy {
-          display: flex;
-          align-items: center;
-          gap: 36px;
-          background: linear-gradient(120deg, #0b0f19 0%, #1a1f2e 100%);
-          border-radius: 24px;
-          padding: 48px 52px;
-          color: white;
-          flex-wrap: wrap;
-          position: relative;
-          overflow: hidden;
-        }
-        .lp-privacy::after {
-          content: "";
-          position: absolute;
-          width: 340px; height: 340px;
-          border-radius: 50%;
-          right: -100px; top: -140px;
-          background: radial-gradient(circle, rgba(239, 68, 68, 0.22), transparent 65%);
-          pointer-events: none;
-        }
-        .lp-privacy-icon {
-          width: 64px; height: 64px;
-          border-radius: 18px;
-          background: rgba(239, 68, 68, 0.15);
-          border: 1px solid rgba(239, 68, 68, 0.3);
-          color: #f87171;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-        }
-        .lp-privacy-copy { flex: 1; min-width: 280px; position: relative; z-index: 1; }
-        .lp-privacy-copy h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
-        .lp-privacy-copy p { font-size: 15px; color: #9ca3af; line-height: 1.7; max-width: 520px; }
-        .lp-privacy-points {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          position: relative;
-          z-index: 1;
-        }
-        .lp-chip {
-          background: rgba(255, 255, 255, 0.07);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 100px;
-          padding: 8px 18px;
-          font-size: 13.5px;
-          font-weight: 700;
-          color: #e5e7eb;
-          white-space: nowrap;
         }
 
         /* ── GUARANTEES ── */
@@ -827,8 +895,7 @@ export default function HomePage() {
           .lp-steps { grid-template-columns: 1fr; }
           .lp-step-connector { display: none; }
           .lp-guarantees { grid-template-columns: 1fr; }
-          .lp-privacy { padding: 36px 28px; }
-          .lp-privacy-points { flex-direction: row; flex-wrap: wrap; }
+          .lp-privacy-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
           .lp-grid { grid-template-columns: 1fr; }

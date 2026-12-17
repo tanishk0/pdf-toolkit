@@ -112,6 +112,22 @@ const features = [
     desc: "Export pages as crisp PNG, JPG or WebP.",
     details: ["PNG/JPG/WebP output", "High-res 2x rendering", "Batch download as ZIP"],
   },
+  {
+    href: "/watermark",
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" opacity="0.3"/>
+        <path d="M14 15L16 17L20 13L14 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        <path d="M14 15L16 17L20 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        <path d="M16 17L20 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      </svg>
+    ),
+    accent: "#e11d48",
+    tint: "#fef2f2",
+    title: "Watermark PDF",
+    desc: "Add text watermarks to your PDF pages.",
+    details: ["Custom text & position", "Adjustable opacity & rotation", "Client-side processing"],
+  },
 ];
 
 const steps = [
@@ -127,7 +143,7 @@ const steps = [
   },
   {
     title: "Pick a tool",
-    desc: "Merge, split, compress, rotate, convert — 7 tools, zero clutter.",
+    desc: "Merge, split, compress, rotate, convert, watermark — 8 tools, zero clutter.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.4-.6-.6-2.4z"/>
@@ -212,7 +228,7 @@ export default function HomePage() {
           <div className="lp-hero-inner">
             <div className="lp-badge">
               <span className="lp-badge-dot" />
-              7 free tools · No sign-up · Runs 100% in your browser
+              8 free tools · No sign-up · Runs 100% in your browser
             </div>
 
             <h1 className="lp-title">
@@ -222,7 +238,7 @@ export default function HomePage() {
             </h1>
 
             <p className="lp-subtitle">
-              Merge, split, compress, rotate and convert — fast, private and completely free.
+              Merge, split, compress, rotate, convert, watermark — fast, private and completely free.
               Your files are processed locally and never leave your device.
             </p>
 
@@ -240,7 +256,7 @@ export default function HomePage() {
             </div>
 
             <div className="lp-hero-stats">
-              <div className="lp-stat"><strong>7</strong><span>Tools</span></div>
+              <div className="lp-stat"><strong>8</strong><span>Tools</span></div>
               <div className="lp-stat-divider" aria-hidden="true" />
               <div className="lp-stat"><strong>$0</strong><span>Cost, forever</span></div>
               <div className="lp-stat-divider" aria-hidden="true" />
@@ -279,7 +295,7 @@ export default function HomePage() {
             <div className="lp-section-head">
               <span className="lp-eyebrow">Tools</span>
               <h2 className="lp-section-title">Pick your tool</h2>
-              <p className="lp-section-sub">Seven focused tools that each do one thing well. No bloat, no upsells.</p>
+              <p className="lp-section-sub">Eight focused tools that each do one thing well. No bloat, no upsells.</p>
             </div>
 
             <div className="lp-grid">
@@ -315,9 +331,6 @@ export default function HomePage() {
                   <span className="lp-card-cta">Open tool →</span>
                 </Link>
               ))}
-
-              {/* Spacer tile keeps 7 cards aligned on 4-col grid */}
-              <div className="lp-card-spacer" aria-hidden="true" />
             </div>
           </div>
         </section>
@@ -386,10 +399,7 @@ export default function HomePage() {
               <span>PDF Toolkit</span>
             </div>
             <div className="lp-footer-links">
-              {features.slice(0, 4).map(f => (
-                <Link key={f.href} href={f.href}>{f.title}</Link>
-              ))}
-              {features.slice(4).map(f => (
+              {features.map(f => (
                 <Link key={f.href} href={f.href}>{f.title}</Link>
               ))}
             </div>
@@ -441,7 +451,7 @@ export default function HomePage() {
           right: -120px; top: 40px;
           background: rgba(59, 130, 246, 0.08);
         }
-        .lp-hero-grid-pattern {
+        .lp-hero-grid_pattern {
           position: absolute;
           inset: 0;
           background-image:
@@ -747,7 +757,6 @@ export default function HomePage() {
           position: relative;
         }
         .lp-card:hover .lp-card-cta { opacity: 1; transform: translateY(0); }
-        .lp-card-spacer { display: block; }
 
         /* ── STEPS ── */
         .lp-steps {
@@ -891,7 +900,6 @@ export default function HomePage() {
         /* ── RESPONSIVE ── */
         @media (max-width: 1024px) {
           .lp-grid { grid-template-columns: repeat(2, 1fr); }
-          .lp-card-spacer { display: none; }
           .lp-steps { grid-template-columns: 1fr; }
           .lp-step-connector { display: none; }
           .lp-guarantees { grid-template-columns: 1fr; }

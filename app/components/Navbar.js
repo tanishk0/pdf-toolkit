@@ -16,6 +16,7 @@ export default function Navbar() {
     { href: "/organize",    label: "Organize PDF" },
     { href: "/rotate",      label: "Rotate PDF" },
     { href: "/compress",    label: "Compress PDF" },
+    { href: "/watermark",   label: "Watermark PDF" },
   ];
 
   const isToolActive = tools.some(t => activePath === t.href);
